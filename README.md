@@ -35,6 +35,30 @@ en `addons/sourcemod/configs/core.cfg`. Al actualizar SourceMod manualmente, rev
 
 - `mp_halftime [0/1]`: activa o desactiva el cambio de lado en el descanso.
 
+## Opciones del servidor
+
+Esta configuración de ejemplo sigue siendo compatible con el plugin:
+
+```cfg
+mp_startmoney 800
+mp_timelimit 0
+mp_fraglimit 0
+mp_winlimit 16
+mp_maxrounds 30
+mp_halftime 1
+```
+
+Comportamiento de cada opción:
+
+- `mp_startmoney 800`: sí se conserva. El plugin lo lee y lo aplica al reiniciar la economía de los jugadores en el descanso. Si se cambia el valor, el plugin usa el nuevo valor de `mp_startmoney`.
+- `mp_timelimit 0`: sí se conserva. Con `0` el descanso por tiempo queda desactivado y el descanso se calcula solo con `mp_maxrounds`. Si se pone un tiempo mayor que 0, el plugin también puede disparar el descanso cuando se alcanza la mitad del tiempo del mapa, lo que ocurra primero.
+- `mp_fraglimit 0`: sí se conserva. El plugin no modifica ni utiliza `mp_fraglimit` para calcular el descanso.
+- `mp_winlimit 16`: sí se conserva. El plugin no modifica `mp_winlimit`; sigue siendo una regla del servidor, pero no se usa para decidir el momento del descanso.
+- `mp_maxrounds 30`: sí se conserva. El descanso se dispara cuando la suma de los marcadores de ambos equipos alcanza `mp_maxrounds / 2` (15 con 30 rounds), es decir, al inicio del round 16.
+- `mp_halftime 1`: sí se conserva. Activa el cambio de lado y el reinicio de equipo/economía. Con `0` el plugin no realiza ninguna acción.
+
+El plugin no sobrescribe estas cvars: solo lee `mp_startmoney`, `mp_maxrounds` y `mp_halftime` (y consulta el tiempo del mapa para `mp_timelimit`).
+
 ## Compilación
 
 Con SourceMod 1.12:
