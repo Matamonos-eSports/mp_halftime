@@ -5,7 +5,7 @@
 #pragma semicolon 1
 #pragma newdecls required
 
-#define PLUGIN_VERSION "3.0.0"
+#define PLUGIN_VERSION "3.0.1"
 
 public Plugin myinfo =
 {
@@ -93,6 +93,20 @@ bool IsHalftime()
 	return false;
 }
 
+void RemovePlayerWeapons(int client)
+{
+	int size = GetEntPropArraySize(client, Prop_Send, "m_hMyWeapons");
+	for (int i = size - 1; i >= 0; i--)
+	{
+		int weapon = GetEntPropEnt(client, Prop_Send, "m_hMyWeapons", i);
+		if (weapon > 0 && IsValidEntity(weapon))
+		{
+			RemovePlayerItem(client, weapon);
+			AcceptEntityInput(weapon, "Kill");
+		}
+	}
+}
+
 void DoHalftime()
 {
 	int tScore = CS_GetTeamScore(CS_TEAM_T);
@@ -113,17 +127,22 @@ void DoHalftime()
 		}
 
 		int team = GetClientTeam(client);
+		if (team != CS_TEAM_T && team != CS_TEAM_CT)
+		{
+			continue;
+		}
+
+		// CS:S keeps the previous round loadout for survivors and CS_RespawnPlayer
+		// does not clear it, so strip weapons before swapping and respawning.
+		RemovePlayerWeapons(client);
+
 		if (team == CS_TEAM_T)
 		{
 			CS_SwitchTeam(client, CS_TEAM_CT);
 		}
-		else if (team == CS_TEAM_CT)
-		{
-			CS_SwitchTeam(client, CS_TEAM_T);
-		}
 		else
 		{
-			continue;
+			CS_SwitchTeam(client, CS_TEAM_T);
 		}
 
 		CS_RespawnPlayer(client);

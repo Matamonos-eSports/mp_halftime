@@ -11,6 +11,7 @@ https://forums.alliedmods.net/showthread.php?t=241716
 - Se usa `SetEntProp` con propiedades con nombre en lugar de offsets directos de `FindSendPropOffs`.
 - Se corrige el crash en el motor CS:S actual (build `11345315`) causado por los offsets de gamedata de `CS_GetTeamScore` / `CS_SetTeamScore`.
 - El cambio de lado se realiza en `round_start`, se intercambian los marcadores de equipo y se fuerza el respawn de los jugadores para darles el equipo inicial.
+- Al cambiar de lado se eliminan todas las armas del inventario (incluidas las de la ronda anterior) antes de cambiar de equipo y respawnear; también se reinician dinero, armadura, casco y defusor.
 - Se soporta el descanso tanto por `mp_maxrounds` como por `mp_timelimit` (lo que ocurra primero).
 
 ## Requisito importante: gamedata de SourceMod
